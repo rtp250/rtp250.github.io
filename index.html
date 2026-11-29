@@ -956,6 +956,7 @@ const wdOrders = [
         name: "Хороша дівчинка, зіпсована кров",
         icon: "📕",
         description: "Замовлення WD — перша книга.",
+        note: "Немає особливо великої різниці, яка книга.",
         link: "https://epicentrk.ua/ua/shop/knyha-holli-dzhekson-khorosha-divchynka-zipsovana-krov-978-617-09-9049-5.html"
     },
     {
@@ -1007,6 +1008,7 @@ function showGift() {
                         <div class="gift-icon">${order.icon}</div>
                         <div class="gift-name">${order.name}</div>
                         <p>${order.description}</p>
+                        ${order.note ? `<p class="recommendation-note">${order.note}</p>` : ""}
                         <a class="gift-link" href="${order.link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
                     </div>
                 `).join('')}
@@ -1267,5 +1269,3 @@ renderComments();
 </body>
 </html>
 ```[cite: 1]
-
-<FollowUp label="Хочеш ще щось підправити у візуальному оформленні чи текстах?" query="Підкажи, чи потрібно ще щось змінити у текстах або оформленні цієї сторінки."/>
