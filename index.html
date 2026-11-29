@@ -740,45 +740,6 @@ footer {
     }
 }
 
-
-/* Фоновий музичний плеєр */
-.music-player {
-    position: fixed;
-    right: 18px;
-    bottom: 18px;
-    z-index: 1000;
-    width: 270px;
-    padding: 10px;
-    border: 1px solid rgba(255, 221, 150, .55);
-    border-radius: 16px;
-    background: rgba(5, 20, 48, .94);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, .4);
-    backdrop-filter: blur(10px);
-}
-.music-player-title {
-    margin: 0 0 8px;
-    color: #ffe4a8;
-    font-size: 12px;
-    font-weight: 700;
-    text-align: center;
-}
-.music-player iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-radius: 9px;
-}
-@media (max-width: 600px) {
-    .music-player {
-        right: 8px;
-        bottom: 8px;
-        width: min(205px, calc(100vw - 16px));
-        padding: 7px;
-    }
-    .music-player-title { font-size: 10px; margin-bottom: 5px; }
-}
-
 </style>
 </head>
 
@@ -932,18 +893,6 @@ footer {
         без підключення спільного сервера.
     </div>
 </section>
-
-
-<div class="music-player" aria-label="Новорічна музика">
-    <div class="music-player-title">🎵 Deck the Halls — Jingle Punks</div>
-    <iframe
-        src="https://www.youtube.com/embed/oInh2UxM6MU?autoplay=1&loop=1&playlist=oInh2UxM6MU&controls=1&rel=0"
-        title="Deck the Halls (Instrumental) — Jingle Punks"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-    </iframe>
-</div>
 
 <footer>
     ❄️ Створено З Новорічним Настроєм • 2026–2027 🎄
@@ -1316,3 +1265,4 @@ renderComments();
 
 </body>
 </html>
+
