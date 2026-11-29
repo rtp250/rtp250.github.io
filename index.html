@@ -190,15 +190,35 @@ button:active {
 
 .rd-items {
     display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+    align-items: stretch;
     gap: 16px;
     margin-top: 14px;
 }
 
 .rd-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    box-sizing: border-box;
     padding: 16px 12px;
     border-radius: 15px;
     background: rgba(5, 20, 48, .48);
     border: 1px solid rgba(255, 221, 150, .28);
+}
+
+.rd-item > p {
+    margin: 8px 0 0;
+}
+
+.recommendation-note {
+    color: #c4d7ee;
+    font-size: 10px;
+    line-height: 1.45;
+    opacity: .9;
+    text-align: center;
 }
 
 .rd-item .gift-icon {
@@ -240,14 +260,14 @@ button:active {
     background: rgba(89, 155, 220, .2);
     border: 1px solid rgba(155, 210, 255, .5);
     box-shadow: 0 0 15px rgba(100, 180, 255, .2);
-    font-size: 13px;
+    font-size: 11px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: .7px;
 }
 
 .gift-link {
     display: inline-block;
-    margin-top: 20px;
+    margin-top: auto;
     padding: 12px 22px;
     border-radius: 25px;
     text-decoration: none;
@@ -688,7 +708,7 @@ footer {
         overflow-wrap: anywhere;
     }
 
-    .rd-items { gap: clamp(6px, 1.5vw, 13px); }
+    .rd-items { grid-template-columns: 1fr; gap: clamp(6px, 1.5vw, 13px); }
     .rd-item { padding: clamp(7px, 1.8vw, 16px) clamp(5px, 1.3vw, 12px); }
     .gift-icon { font-size: clamp(27px, 7vw, 58px); }
     .gift-name { font-size: clamp(11px, 2.6vw, 21px); line-height: 1.3; overflow-wrap: anywhere; }
@@ -718,6 +738,45 @@ footer {
     .tree:hover {
         transform: none;
     }
+}
+
+
+/* Фоновий музичний плеєр */
+.music-player {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1000;
+    width: 270px;
+    padding: 10px;
+    border: 1px solid rgba(255, 221, 150, .55);
+    border-radius: 16px;
+    background: rgba(5, 20, 48, .94);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .4);
+    backdrop-filter: blur(10px);
+}
+.music-player-title {
+    margin: 0 0 8px;
+    color: #ffe4a8;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+.music-player iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 9px;
+}
+@media (max-width: 600px) {
+    .music-player {
+        right: 8px;
+        bottom: 8px;
+        width: min(205px, calc(100vw - 16px));
+        padding: 7px;
+    }
+    .music-player-title { font-size: 10px; margin-bottom: 5px; }
 }
 
 </style>
@@ -874,6 +933,18 @@ footer {
     </div>
 </section>
 
+
+<div class="music-player" aria-label="Новорічна музика">
+    <div class="music-player-title">🎵 Deck the Halls — Jingle Punks</div>
+    <iframe
+        src="https://www.youtube.com/embed/oInh2UxM6MU?autoplay=1&loop=1&playlist=oInh2UxM6MU&controls=1&rel=0"
+        title="Deck the Halls (Instrumental) — Jingle Punks"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
+
 <footer>
     ❄️ Створено З Новорічним Настроєм • 2026–2027 🎄
 </footer>
@@ -947,9 +1018,7 @@ const wdOrders = [
 ];
 
 function showGift() {
-    // Для RD завжди показуються обидва варіанти одночасно.
-    // Для WD випадково обирається одна з двох книг.
-    const wdOrder = wdOrders[Math.random() < 0.5 ? 0 : 1];
+    // Для RD і WD завжди показуються обидва варіанти одночасно.
 
     const rdCard = `
         <div class="gift-person-card">
@@ -958,7 +1027,7 @@ function showGift() {
                 <div class="rd-item">
                     <div class="gift-icon">🧰</div>
                     <div class="gift-name">Мультитул Pocketool</div>
-                    <p>Перший варіант замовлення RD.</p>
+                    <p class="recommendation-note">Я б усе ж таки віддав більшу перевагу мультитулу — він прикольний.</p>
                     <a class="gift-link"
    href="https://epicentrk.ua/ua/shop/mplc-mul-titul-brelok-pocketool-1-0-1904732489-1eff82fe-b75f-6cce-a622-734e928d1860.html"
    target="_blank"
@@ -982,13 +1051,17 @@ function showGift() {
     const wdCard = `
         <div class="gift-person-card">
             <div class="order-owner">✦ ЗАМОВНИК: WD ✦</div>
-            <div class="rd-item wd-item">
-                <div class="gift-icon">${wdOrder.icon}</div>
-                <div class="gift-name">${wdOrder.name}</div>
-                <p>${wdOrder.description}</p>
-                <a class="gift-link" href="${wdOrder.link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
-                <p class="small-reminder">Запам’ятайте, який варіант випав першим.</p>
+            <div class="rd-items">
+                ${wdOrders.map((order, index) => `
+                    <div class="rd-item wd-item">
+                        <div class="gift-icon">${order.icon}</div>
+                        <div class="gift-name">${order.name}</div>
+                        <p>${order.description}</p>
+                        <a class="gift-link" href="${order.link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
+                    </div>
+                `).join('')}
             </div>
+            <p class="small-reminder">Запам’ятайте, який варіант випав першим.</p>
         </div>
     `;
 
@@ -1243,4 +1316,3 @@ renderComments();
 
 </body>
 </html>
-
