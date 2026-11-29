@@ -955,14 +955,15 @@ const wdOrders = [
     {
         name: "Хороша дівчинка, зіпсована кров",
         icon: "📕",
-        description: "Замовлення WD — перша книга.",
+        description: "Перший варіант замовлення WD.",
         note: "Немає особливо великої різниці, яка книга.",
         link: "https://epicentrk.ua/ua/shop/knyha-holli-dzhekson-khorosha-divchynka-zipsovana-krov-978-617-09-9049-5.html"
     },
     {
         name: "Виживуть п’ятеро",
         icon: "📘",
-        description: "Замовлення WD — друга книга.",
+        description: "Другий варіант замовлення WD.",
+        note: "Немає особливо великої різниці, яка книга.",
         link: "https://epicentrk.ua/ua/shop/knyha-holli-dzhekson-vyzhyvut-p-iatero-9786170988409.html"
     }
 ];
@@ -1003,15 +1004,20 @@ function showGift() {
         <div class="gift-person-card">
             <div class="order-owner">✦ ЗАМОВНИК: WD ✦</div>
             <div class="rd-items">
-                ${wdOrders.map((order, index) => `
-                    <div class="rd-item wd-item">
-                        <div class="gift-icon">${order.icon}</div>
-                        <div class="gift-name">${order.name}</div>
-                        <p>${order.description}</p>
-                        ${order.note ? `<p class="recommendation-note">${order.note}</p>` : ""}
-                        <a class="gift-link" href="${order.link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
-                    </div>
-                `).join('')}
+                <div class="rd-item wd-item">
+                    <div class="gift-icon">${wdOrders[0].icon}</div>
+                    <div class="gift-name">${wdOrders[0].name}</div>
+                    <p>${wdOrders[0].description}</p>
+                    <p class="recommendation-note">${wdOrders[0].note}</p>
+                    <a class="gift-link" href="${wdOrders[0].link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
+                </div>
+                <div class="rd-item wd-item">
+                    <div class="gift-icon">${wdOrders[1].icon}</div>
+                    <div class="gift-name">${wdOrders[1].name}</div>
+                    <p>${wdOrders[1].description}</p>
+                    <p class="recommendation-note">${wdOrders[1].note}</p>
+                    <a class="gift-link" href="${wdOrders[1].link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
+                </div>
             </div>
             <p class="small-reminder">Запам’ятайте, який варіант випав першим.</p>
         </div>
@@ -1269,3 +1275,5 @@ renderComments();
 </body>
 </html>
 ```[cite: 1]
+
+<FollowUp label="Хочеш ще щось підправити у картках подарунків чи на сторінці?" query="Підкажи, чи потрібно ще щось змінити у картках подарунків або на сторінці."/>
