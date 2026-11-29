@@ -188,10 +188,6 @@ button:active {
     box-shadow: 0 0 18px rgba(112, 164, 255, .16);
 }
 
-@media (max-width: 600px) {
-    .gift-cards { grid-template-columns: 1fr; }
-}
-
 .rd-items {
     display: grid;
     gap: 16px;
@@ -654,278 +650,73 @@ footer {
     margin: 45px 0 10px;
 }
 
+
+/* АДАПТАЦІЯ: ЗБЕРІГАЄМО РОЗТАШУВАННЯ ПК, МАСШТАБУЄМО РОЗМІРИ */
 @media (max-width: 600px) {
     body {
-        padding: 25px 10px 50px;
-    }
-
-    .container {
-        padding: 28px 17px;
-        margin: 25px auto;
-    }
-
-    .timer {
-        gap: 6px;
-    }
-
-    .time-box {
-        padding: 13px 3px;
-    }
-
-    .time-label {
-        font-size: 9px;
-    }
-
-    .tree {
-        font-size: 85px;
-    }
-
-    .comment-form {
-        padding: 16px;
-    }
-}
-
-
-/* ДОДАТКОВА АДАПТАЦІЯ ДЛЯ ТЕЛЕФОНІВ */
-@media (max-width: 600px) {
-    body {
-        padding: 28px 10px calc(35px + env(safe-area-inset-bottom));
+        padding: clamp(12px, 3vw, 25px) clamp(7px, 2vw, 12px) 35px;
     }
 
     .container {
         width: 100%;
-        max-width: 100%;
+        max-width: 850px;
+        padding: clamp(14px, 3.5vw, 30px) clamp(10px, 2.6vw, 22px);
         margin: 18px auto;
-        padding: 25px 15px;
         border-radius: 20px;
     }
 
-    h1 {
-        font-size: clamp(21px, 6vw, 29px);
-        line-height: 1.3;
-        overflow-wrap: anywhere;
-    }
-
-    h2 {
-        font-size: clamp(18px, 5vw, 22px);
-        line-height: 1.35;
-    }
-
-    p {
-        font-size: 13px;
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-    }
+    h1 { font-size: clamp(19px, 4.5vw, 32px); line-height: 1.25; }
+    h2 { font-size: clamp(15px, 3.2vw, 21px); line-height: 1.3; }
+    p { font-size: clamp(10px, 1.8vw, 13px); line-height: 1.65; }
 
     button {
-        width: 100%;
-        min-height: 48px;
-        padding: 13px 16px;
-        margin-top: 18px;
-        font-size: 13px;
-        line-height: 1.4;
-    }
-
-    .gift-cards {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 14px;
-    }
-
-    .gift-person-card,
-    .rd-item,
-    .gift-result,
-    .prediction-card,
-    .order-message {
-        min-width: 0;
-        padding: 18px 13px;
-        overflow-wrap: anywhere;
-    }
-
-    .gift-icon {
-        font-size: 52px;
-    }
-
-    .gift-name {
-        font-size: 19px;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
-    }
-
-    .rd-item .gift-icon {
-        font-size: 38px;
-    }
-
-    .rd-item .gift-name {
-        font-size: 16px;
-    }
-
-    .gift-link {
-        display: block;
-        width: 100%;
-        padding: 13px 12px;
-        font-size: 13px;
-        line-height: 1.4;
-        overflow-wrap: anywhere;
-    }
-
-    .order-owner,
-    .event-label {
+        padding: clamp(8px, 1.8vw, 14px) clamp(10px, 2.6vw, 22px);
+        font-size: clamp(10px, 1.7vw, 14px);
+        line-height: 1.3;
         max-width: 100%;
-        padding: 9px 13px;
-        font-size: 11px;
-        letter-spacing: 1px;
-        line-height: 1.5;
-        overflow-wrap: anywhere;
     }
 
-    .countdown-card {
-        margin: 18px 0;
-        padding: 20px 10px;
+    /* Дві картки залишаються поруч, як на комп'ютері */
+    .gift-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(7px, 1.8vw, 16px);
     }
 
-    .countdown-title {
-        font-size: 16px;
-        line-height: 1.5;
-    }
-
-    .countdown-subtitle {
-        font-size: 11px;
-        line-height: 1.5;
-    }
-
-    .timer {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 5px;
-        margin-top: 18px;
-    }
-
-    .time-box {
+    .gift-person-card {
         min-width: 0;
-        padding: 12px 2px;
-        border-radius: 11px;
-    }
-
-    .time-number {
-        font-size: clamp(19px, 6vw, 27px);
-    }
-
-    .time-label {
-        margin-top: 6px;
-        font-size: clamp(8px, 2.5vw, 10px);
+        padding: clamp(8px, 2vw, 18px) clamp(5px, 1.5vw, 13px);
         overflow-wrap: anywhere;
     }
 
-    .tree {
-        font-size: 78px;
-        margin: 18px 0 8px;
-        -webkit-tap-highlight-color: transparent;
-    }
+    .rd-items { gap: clamp(6px, 1.5vw, 13px); }
+    .rd-item { padding: clamp(7px, 1.8vw, 16px) clamp(5px, 1.3vw, 12px); }
+    .gift-icon { font-size: clamp(27px, 7vw, 58px); }
+    .gift-name { font-size: clamp(11px, 2.6vw, 21px); line-height: 1.3; overflow-wrap: anywhere; }
+    .gift-link { max-width: 100%; padding: clamp(7px, 1.5vw, 12px) clamp(6px, 1.8vw, 16px); font-size: clamp(9px, 1.7vw, 13px); overflow-wrap: anywhere; }
 
-    .tree-hint {
-        font-size: 11px;
-        line-height: 1.7;
-    }
+    .timer { gap: clamp(3px, 1vw, 8px); }
+    .time-box { min-width: 0; padding: clamp(7px, 1.8vw, 15px) 2px; }
+    .time-number { font-size: clamp(17px, 4.5vw, 31px); }
+    .time-label { font-size: clamp(7px, 1.4vw, 10px); }
+    .tree { font-size: clamp(55px, 13vw, 90px); }
 
-    .prediction-card {
-        font-size: 14px;
-        line-height: 1.7;
-    }
-
-    .prediction-note {
-        font-size: 10px;
-        line-height: 1.6;
-    }
-
-    .comment-form {
-        padding: 15px 12px;
-    }
-
+    .comment-form { padding: clamp(10px, 2.5vw, 18px); }
     .comment-form input,
-    .comment-form textarea {
-        min-height: 46px;
-        padding: 12px;
-        font-size: 16px; /* Не дає iPhone автоматично збільшувати сторінку при фокусі */
-    }
-
-    .comment-form textarea {
-        min-height: 110px;
-    }
-
-    .comment-item {
-        gap: 10px;
-        padding: 13px 10px;
-    }
-
-    .comment-avatar {
-        width: 36px;
-        height: 36px;
-        font-size: 18px;
-    }
-
-    .comment-text {
-        font-size: 12px;
-        overflow-wrap: anywhere;
-    }
-
-    .comments-heading {
-        font-size: 16px;
-        line-height: 1.4;
-    }
-
-    footer {
-        margin: 30px 5px 8px;
-        font-size: 10px;
-        line-height: 1.6;
-    }
+    .comment-form textarea { font-size: 16px; }
+    .comment-item { gap: 8px; padding: clamp(8px, 1.8vw, 15px) 10px; }
 }
 
-@media (max-width: 360px) {
-    body {
-        padding-left: 7px;
-        padding-right: 7px;
-    }
-
-    .container {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    .timer {
-        gap: 4px;
-    }
-
-    .time-box {
-        padding-left: 1px;
-        padding-right: 1px;
-    }
-
-    .time-label {
-        font-size: 8px;
-    }
-
-    .comment-top {
-        gap: 5px;
-    }
+@media (max-width: 380px) {
+    /* Не переводимо блоки в одну колонку навіть на вузьких телефонах */
+    .gift-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .container { padding-left: 10px; padding-right: 10px; }
 }
 
-/* На пристроях із сенсорним екраном прибираємо зайві ефекти наведення */
 @media (hover: none) {
     button:hover,
     .gift-link:hover,
     .tree:hover {
         transform: none;
-    }
-}
-
-/* Поважаємо налаштування користувача щодо зменшення анімації */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
     }
 }
 
@@ -1118,7 +909,7 @@ function createSnowflake() {
     setTimeout(() => snow.remove(), 11000);
 }
 
-setInterval(createSnowflake, window.matchMedia('(max-width: 600px)').matches ? 350 : 180);
+setInterval(createSnowflake, 180);
 
 
 /* ЗАМОВЛЕННЯ RD ТА WD */
@@ -1191,11 +982,13 @@ function showGift() {
     const wdCard = `
         <div class="gift-person-card">
             <div class="order-owner">✦ ЗАМОВНИК: WD ✦</div>
-            <div class="gift-icon">${wdOrder.icon}</div>
-            <div class="gift-name">${wdOrder.name}</div>
-            <p>${wdOrder.description}</p>
-            <a class="gift-link" href="${wdOrder.link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
-            <p class="small-reminder">Запам’ятайте, який варіант випав першим.</p>
+            <div class="rd-item wd-item">
+                <div class="gift-icon">${wdOrder.icon}</div>
+                <div class="gift-name">${wdOrder.name}</div>
+                <p>${wdOrder.description}</p>
+                <a class="gift-link" href="${wdOrder.link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
+                <p class="small-reminder">Запам’ятайте, який варіант випав першим.</p>
+            </div>
         </div>
     `;
 
@@ -1450,3 +1243,4 @@ renderComments();
 
 </body>
 </html>
+
