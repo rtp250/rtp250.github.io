@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -188,37 +189,21 @@ button:active {
     box-shadow: 0 0 18px rgba(112, 164, 255, .16);
 }
 
+@media (max-width: 600px) {
+    .gift-cards { grid-template-columns: 1fr; }
+}
+
 .rd-items {
     display: grid;
-    grid-template-columns: 1fr;
-    grid-auto-rows: 1fr;
-    align-items: stretch;
     gap: 16px;
     margin-top: 14px;
 }
 
 .rd-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    box-sizing: border-box;
     padding: 16px 12px;
     border-radius: 15px;
     background: rgba(5, 20, 48, .48);
     border: 1px solid rgba(255, 221, 150, .28);
-}
-
-.rd-item > p {
-    margin: 8px 0 0;
-}
-
-.recommendation-note {
-    color: #c4d7ee;
-    font-size: 10px;
-    line-height: 1.45;
-    opacity: .9;
-    text-align: center;
 }
 
 .rd-item .gift-icon {
@@ -245,6 +230,70 @@ button:active {
     filter: drop-shadow(0 0 12px rgba(255, 225, 150, .5));
 }
 
+/* Подарунок RD із синьою стрічкою */
+.blue-gift-icon {
+    position: relative;
+    display: block;
+    width: 68px;
+    height: 65px;
+    margin: 0 auto 12px;
+    filter: drop-shadow(0 0 12px rgba(100, 175, 255, .45));
+}
+.blue-gift-icon .gift-box {
+    position: absolute;
+    left: 9px;
+    bottom: 3px;
+    width: 50px;
+    height: 37px;
+    border: 2px solid #f6d58d;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #ffe7ad, #d99c45);
+}
+.blue-gift-icon .gift-lid {
+    position: absolute;
+    z-index: 2;
+    left: 5px;
+    bottom: 37px;
+    width: 58px;
+    height: 11px;
+    border: 2px solid #f6d58d;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #ffedc2, #e7b65f);
+}
+.blue-gift-icon .gift-ribbon-vertical {
+    position: absolute;
+    z-index: 3;
+    left: 29px;
+    bottom: 3px;
+    width: 10px;
+    height: 47px;
+    background: linear-gradient(90deg, #1765c5, #70baff, #1765c5);
+    border-left: 1px solid #a9d7ff;
+    border-right: 1px solid #124b9b;
+}
+.blue-gift-icon .gift-ribbon-horizontal {
+    position: absolute;
+    z-index: 4;
+    left: 5px;
+    bottom: 35px;
+    width: 58px;
+    height: 8px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #8bcaff, #1765c5);
+}
+.blue-gift-icon .gift-bow {
+    position: absolute;
+    z-index: 5;
+    bottom: 47px;
+    left: 22px;
+    width: 24px;
+    height: 13px;
+    border: 4px solid #d93636;
+    border-radius: 15px 15px 3px 15px;
+    transform: rotate(12deg);
+    background: linear-gradient(135deg, #ff7777, #b5122b);
+}
+
 .gift-name {
     color: #ffe3a6;
     font-size: 23px;
@@ -260,14 +309,14 @@ button:active {
     background: rgba(89, 155, 220, .2);
     border: 1px solid rgba(155, 210, 255, .5);
     box-shadow: 0 0 15px rgba(100, 180, 255, .2);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: .7px;
+    letter-spacing: 1px;
 }
 
 .gift-link {
     display: inline-block;
-    margin-top: auto;
+    margin-top: 20px;
     padding: 12px 22px;
     border-radius: 25px;
     text-decoration: none;
@@ -360,6 +409,129 @@ button:active {
     margin-top: 8px;
     font-size: 11px;
     color: #bcd8ff;
+}
+
+/* НОВОРІЧНІ ЗАМОВЛЕННЯ — У СТИЛІ ІВЕНТУ СВЯТОГО МИКОЛАЯ */
+.letter-intro {
+    margin: 8px auto 20px;
+    max-width: 620px;
+    color: #d8eaff;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.letter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+.new-year-gift-emoji {
+    margin: 2px auto 12px;
+    font-size: 68px;
+    line-height: 1.15;
+    filter: drop-shadow(0 0 12px rgba(255, 90, 90, .38));
+}
+
+.new-year-letter {
+    position: relative;
+    min-width: 0;
+    padding: 24px 20px 22px;
+    overflow: hidden;
+    text-align: center;
+    color: #e8f3ff;
+    border: 1px solid rgba(255, 221, 150, .5);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(27, 70, 112, .94), rgba(54, 43, 105, .94));
+    box-shadow: 0 0 18px rgba(112, 164, 255, .16);
+}
+.new-year-letter::before {
+    content: "✦  ✧  ✦";
+    display: block;
+    margin-bottom: 12px;
+    color: #ffe1a1;
+    letter-spacing: 7px;
+    font-size: 15px;
+}
+.new-year-letter::after {
+    content: "❄";
+    position: absolute;
+    right: 13px;
+    bottom: 5px;
+    color: rgba(180, 215, 255, .12);
+    font-size: 58px;
+    pointer-events: none;
+}
+.letter-tag {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 8px 16px;
+    color: #d9f1ff;
+    background: rgba(89, 155, 220, .2);
+    border: 1px solid rgba(155, 210, 255, .5);
+    border-radius: 30px;
+    box-shadow: 0 0 15px rgba(100, 180, 255, .16);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.new-year-letter h3 {
+    margin-bottom: 12px;
+    color: #ffe3a6;
+    font-size: 21px;
+    line-height: 1.45;
+}
+.new-year-letter p {
+    position: relative;
+    z-index: 1;
+    color: #d8eaff;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.letter-signature {
+    margin-top: 15px;
+    color: #ffe1a1;
+    font-family: 'Marck Script', cursive;
+    font-size: 23px;
+    text-align: right;
+}
+.letter-link {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 25px;
+    color: white;
+    background: linear-gradient(135deg, #d69a35, #a96b20);
+    text-decoration: none;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    box-shadow: 0 0 15px rgba(255, 190, 80, .3);
+    transition: .25s;
+}
+.letter-link:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(255, 190, 80, .55); }
+.letter-grid + .letter-footnote {
+    margin-top: 16px;
+    color: #b9d6f3;
+    font-size: 11px;
+    text-align: center;
+}
+@media (max-width: 600px) {
+    .letter-grid { grid-template-columns: 1fr; gap: 14px; }
+    .new-year-letter { padding: 21px 16px; }
+    .new-year-letter h3 { font-size: 19px; }
+    .new-year-letter p { font-size: 12px; }
+    .letter-link { padding: 12px 10px; font-size: 12px; }
+}
+
+.completed-label {
+    color: #ffe0a3;
+    border-color: rgba(255, 210, 130, .65);
+    background: rgba(190, 130, 45, .12);
+    text-shadow: 0 0 10px rgba(255, 210, 130, .6);
 }
 
 .tree {
@@ -670,76 +842,90 @@ footer {
     margin: 45px 0 10px;
 }
 
-
-/* АДАПТАЦІЯ: ЗБЕРІГАЄМО РОЗТАШУВАННЯ ПК, МАСШТАБУЄМО РОЗМІРИ */
 @media (max-width: 600px) {
     body {
-        padding: clamp(12px, 3vw, 25px) clamp(7px, 2vw, 12px) 35px;
+        padding: 22px 9px 42px;
+        font-size: 14px;
     }
 
     .container {
         width: 100%;
-        max-width: 850px;
-        padding: clamp(14px, 3.5vw, 30px) clamp(10px, 2.6vw, 22px);
-        margin: 18px auto;
+        padding: 25px 14px;
+        margin: 19px auto;
         border-radius: 20px;
     }
 
-    h1 { font-size: clamp(19px, 4.5vw, 32px); line-height: 1.25; }
-    h2 { font-size: clamp(15px, 3.2vw, 21px); line-height: 1.3; }
-    p { font-size: clamp(10px, 1.8vw, 13px); line-height: 1.65; }
+    h1 {
+        font-size: clamp(23px, 7vw, 30px);
+        line-height: 1.35;
+        margin-bottom: 15px;
+    }
+
+    h2 { font-size: 19px; }
+    p { font-size: 13px; line-height: 1.7; }
 
     button {
-        padding: clamp(8px, 1.8vw, 14px) clamp(10px, 2.6vw, 22px);
-        font-size: clamp(10px, 1.7vw, 14px);
-        line-height: 1.3;
         max-width: 100%;
+        padding: 13px 18px;
+        font-size: 13px;
     }
 
-    /* Дві картки залишаються поруч, як на комп'ютері */
-    .gift-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: clamp(7px, 1.8vw, 16px);
+    .event-label {
+        max-width: 100%;
+        padding: 9px 15px;
+        font-size: 10px;
+        letter-spacing: 2px;
     }
 
-    .gift-person-card {
+    .countdown-card {
+        margin: 18px 0;
+        padding: 18px 10px;
+    }
+
+    .countdown-title { font-size: 15px; line-height: 1.5; }
+    .countdown-subtitle { font-size: 10px; line-height: 1.5; }
+
+    .timer {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+        margin-top: 17px;
+    }
+
+    .time-box {
         min-width: 0;
-        padding: clamp(8px, 2vw, 18px) clamp(5px, 1.5vw, 13px);
-        overflow-wrap: anywhere;
+        padding: 12px 2px;
+        border-radius: 11px;
     }
 
-    .rd-items { grid-template-columns: 1fr; gap: clamp(6px, 1.5vw, 13px); }
-    .rd-item { padding: clamp(7px, 1.8vw, 16px) clamp(5px, 1.3vw, 12px); }
-    .gift-icon { font-size: clamp(27px, 7vw, 58px); }
-    .gift-name { font-size: clamp(11px, 2.6vw, 21px); line-height: 1.3; overflow-wrap: anywhere; }
-    .gift-link { max-width: 100%; padding: clamp(7px, 1.5vw, 12px) clamp(6px, 1.8vw, 16px); font-size: clamp(9px, 1.7vw, 13px); overflow-wrap: anywhere; }
+    .time-number { font-size: clamp(18px, 5.5vw, 25px); }
+    .time-label { margin-top: 5px; font-size: 8px; }
 
-    .timer { gap: clamp(3px, 1vw, 8px); }
-    .time-box { min-width: 0; padding: clamp(7px, 1.8vw, 15px) 2px; }
-    .time-number { font-size: clamp(17px, 4.5vw, 31px); }
-    .time-label { font-size: clamp(7px, 1.4vw, 10px); }
-    .tree { font-size: clamp(55px, 13vw, 90px); }
+    .tree { margin: 17px 0 8px; font-size: 78px; }
+    .tree-hint { font-size: 11px; line-height: 1.6; }
 
-    .comment-form { padding: clamp(10px, 2.5vw, 18px); }
-    .comment-form input,
-    .comment-form textarea { font-size: 16px; }
-    .comment-item { gap: 8px; padding: clamp(8px, 1.8vw, 15px) 10px; }
+    .order-message { padding: 17px 11px; }
+    .letter-grid { grid-template-columns: 1fr; gap: 14px; }
+    .new-year-letter { padding: 20px 16px; }
+    .new-year-letter h3 { font-size: 19px; }
+    .new-year-letter p { font-size: 12px; }
+    .letter-link { padding: 12px 10px; font-size: 12px; }
+
+    .gift-cards { grid-template-columns: 1fr; }
+    .comment-form { padding: 15px; }
+    .comment-item { padding: 13px; gap: 10px; }
+    .comment-avatar { width: 36px; height: 36px; }
+    .comment-top { gap: 6px; }
+    footer { font-size: 9px; margin-top: 30px; }
+    .bulb { width: 6px; height: 11px; }
 }
 
-@media (max-width: 380px) {
-    /* Не переводимо блоки в одну колонку навіть на вузьких телефонах */
-    .gift-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .container { padding-left: 10px; padding-right: 10px; }
+@media (max-width: 360px) {
+    body { padding-left: 6px; padding-right: 6px; }
+    .container { padding-left: 11px; padding-right: 11px; }
+    .timer { gap: 3px; }
+    .time-label { font-size: 7px; }
+    .order-owner { padding: 8px 12px; font-size: 11px; }
 }
-
-@media (hover: none) {
-    button:hover,
-    .gift-link:hover,
-    .tree:hover {
-        transform: none;
-    }
-}
-
 </style>
 </head>
 
@@ -748,29 +934,23 @@ footer {
 <div id="snow"></div>
 <div class="garland" id="garland"></div>
 
-<!-- КОНТЕЙНЕР 1: ДЕНЬ СВЯТОГО МИКОЛАЯ -->
+<!-- КОНТЕЙНЕР 1: ЗАВЕРШЕННЯ ІВЕНТУ СВЯТОГО МИКОЛАЯ -->
 
 <section class="container mikola">
+    <div class="event-label completed-label">✦ ІВЕНТ ЗАВЕРШЕНО ✦</div>
     <h1>🎅 День Святого Миколая</h1>
-
     <p>
-        Свято наближається! 🎁<br>
-        Тут можна переглянути варіанти подарунків,
-        які хотілося б отримати цього року.
+        Святковий івент завершився, а всі замовлення вже отримали своє продовження! 🎁<br>
+        RD та WD підготували новорічні побажання. Струсіть ялинку нижче,
+        щоб відкрити їхні святкові листи. ✨
     </p>
-
-    <button onclick="showGift()">Переглянути Замовлення 🎁</button>
-
-    <div class="gift-result" id="giftResult">
-        <div class="gift-cards" id="giftCards"></div>
-    </div>
 </section>
 
 
 <!-- КОНТЕЙНЕР 2: НОВИЙ РІК -->
 
 <section class="container">
-    <div class="event-label">✦ НАСТУПНИЙ ІВЕНТ ✦</div>
+    <div class="event-label">✦ ПОТОЧНА ПОДІЯ ✦</div>
 
     <h1>🎄 З Новим 2027 Роком!</h1>
 
@@ -809,9 +989,8 @@ footer {
     <div class="tree" id="tree" onclick="shakeTree()">🎄</div>
 
     <p class="tree-hint">
-        Оглянути Замовлення На Новорічний Подарунок
-        Можна Буде З 20 Грудня.<br>
-        (Просто Потрясіть Ялинку)
+        На ялинці заховалися два листи з новорічними побажаннями.<br>
+        Торкніться ялинки або натисніть на неї, щоб відкрити листи!
     </p>
 
     <div class="order-message" id="orderMessage">
@@ -955,21 +1134,21 @@ const wdOrders = [
     {
         name: "Хороша дівчинка, зіпсована кров",
         icon: "📕",
-        description: "Перший варіант замовлення WD.",
-        note: "Немає особливо великої різниці, яка книга.",
+        description: "Замовлення WD — перша книга.",
         link: "https://epicentrk.ua/ua/shop/knyha-holli-dzhekson-khorosha-divchynka-zipsovana-krov-978-617-09-9049-5.html"
     },
     {
         name: "Виживуть п’ятеро",
         icon: "📘",
-        description: "Другий варіант замовлення WD.",
-        note: "Немає особливо великої різниці, яка книга.",
+        description: "Замовлення WD — друга книга.",
         link: "https://epicentrk.ua/ua/shop/knyha-holli-dzhekson-vyzhyvut-p-iatero-9786170988409.html"
     }
 ];
 
 function showGift() {
-    // Для RD і WD завжди показуються обидва варіанти одночасно.
+    // Для RD завжди показуються обидва варіанти одночасно.
+    // Для WD випадково обирається одна з двох книг.
+    const wdOrder = wdOrders[Math.random() < 0.5 ? 0 : 1];
 
     const rdCard = `
         <div class="gift-person-card">
@@ -979,13 +1158,7 @@ function showGift() {
                     <div class="gift-icon">🧰</div>
                     <div class="gift-name">Мультитул Pocketool</div>
                     <p>Перший варіант замовлення RD.</p>
-                    <p class="recommendation-note">Я б усе ж таки віддав більшу перевагу мультитулу — він прикольний.</p>
-                    <a class="gift-link"
-   href="https://epicentrk.ua/ua/shop/mplc-mul-titul-brelok-pocketool-1-0-1904732489-1eff82fe-b75f-6cce-a622-734e928d1860.html"
-   target="_blank"
-   rel="noopener noreferrer">
-   Переглянути Подарунок
-</a>
+                    <button class="gift-link" type="button" disabled title="Кнопка без посилання">Переглянути Подарунок</button>
                 </div>
                 <div class="rd-item">
                     <div class="gift-icon">👛</div>
@@ -1003,22 +1176,10 @@ function showGift() {
     const wdCard = `
         <div class="gift-person-card">
             <div class="order-owner">✦ ЗАМОВНИК: WD ✦</div>
-            <div class="rd-items">
-                <div class="rd-item wd-item">
-                    <div class="gift-icon">${wdOrders[0].icon}</div>
-                    <div class="gift-name">${wdOrders[0].name}</div>
-                    <p>${wdOrders[0].description}</p>
-                    <p class="recommendation-note">${wdOrders[0].note}</p>
-                    <a class="gift-link" href="${wdOrders[0].link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
-                </div>
-                <div class="rd-item wd-item">
-                    <div class="gift-icon">${wdOrders[1].icon}</div>
-                    <div class="gift-name">${wdOrders[1].name}</div>
-                    <p>${wdOrders[1].description}</p>
-                    <p class="recommendation-note">${wdOrders[1].note}</p>
-                    <a class="gift-link" href="${wdOrders[1].link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
-                </div>
-            </div>
+            <div class="gift-icon">${wdOrder.icon}</div>
+            <div class="gift-name">${wdOrder.name}</div>
+            <p>${wdOrder.description}</p>
+            <a class="gift-link" href="${wdOrder.link}" target="_blank" rel="noopener noreferrer">Переглянути Подарунок</a>
             <p class="small-reminder">Запам’ятайте, який варіант випав першим.</p>
         </div>
     `;
@@ -1113,34 +1274,40 @@ function shakeTree() {
     tree.classList.remove("shaking");
     void tree.offsetWidth;
     tree.classList.add("shaking");
-
     playBell();
 
     const message = document.getElementById("orderMessage");
     const title = document.getElementById("orderTitle");
     const text = document.getElementById("orderText");
 
-    const openingDate = new Date("2026-12-20T00:00:00");
-    const now = new Date();
-
-    if (now < openingDate) {
-        title.textContent = "🔒 Новорічне Замовлення Ще Закрите";
-        text.textContent =
-            "Трішки терпіння! Новорічне замовлення відкриється 20 грудня. Повернися пізніше! 🎁";
-    } else {
-        title.textContent = "🎁 Моє Новорічне Замовлення";
-        text.textContent =
-            "Новорічне замовлення відкрито! Подарунок ще не обрано. Пізніше тут з'явиться новорічне побажання. ✨";
-    }
+    title.textContent = "🎁 Новорічні замовлення RD та WD";
+    text.innerHTML = `
+        <p class="letter-intro">Святкові замовлення вже оформлено! Ялинка зберігала два повідомлення з обраними подарунками. Натисніть кнопку, щоб переглянути кожне замовлення. 🎄</p>
+        <div class="letter-grid">
+            <article class="new-year-letter">
+                <div class="letter-tag">✦ ЗАМОВНИК: RD ✦</div>
+                <div class="new-year-gift-emoji" role="img" aria-label="Червоний подарунок">🎁</div>
+                <h3>Новорічний подарунок RD</h3>
+                <p>Подарунок, який RD обрав для новорічного святкування.</p>
+                <div class="letter-signature">Новорічне замовлення RD</div>
+                <a class="letter-link" href="https://mta.ua/universalni-portativni-akumulyatory/419050-zovnishnii-portativnii-akymyljator-xiaomi-ultrathin-magnetic-5000mah-glacier-silver-15w-bhr08z2gl" target="_blank" rel="noopener noreferrer">Переглянути подарунок 🎁</a>
+            </article>
+            <article class="new-year-letter">
+                <div class="letter-tag">✦ ЗАМОВНИК: WD ✦</div>
+                <div class="new-year-gift-emoji" role="img" aria-label="Червоний подарунок">🎁</div>
+                <h3>Новорічний подарунок WD</h3>
+                <p>Замовлення WD уже підготовлене. Перейдіть за посиланням, щоб переглянути обраний подарунок.</p>
+                <div class="letter-signature">Новорічне замовлення WD</div>
+                <a class="letter-link" href="https://share.google/YbZne16tObmPD6bpM" target="_blank" rel="noopener noreferrer">Переглянути подарунок 🎁</a>
+            </article>
+        </div>
+        <p class="letter-footnote">Обидва замовлення вже чекають на святкове вручення! ✨</p>
+    `;
 
     message.classList.remove("show");
     void message.offsetWidth;
     message.classList.add("show");
-
-    message.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-    });
+    message.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 
@@ -1274,6 +1441,3 @@ renderComments();
 
 </body>
 </html>
-```[cite: 1]
-
-<FollowUp label="Хочеш ще щось підправити у картках подарунків чи на сторінці?" query="Підкажи, чи потрібно ще щось змінити у картках подарунків або на сторінці."/>
